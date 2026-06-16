@@ -1,0 +1,53 @@
+.manifesto {
+  position: relative;
+  padding: clamp(7rem, 16vh, 14rem) var(--gutter);
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.manifesto__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding-top: 1.4rem;
+  margin-bottom: clamp(3rem, 7vh, 6rem);
+}
+.manifesto__index {
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  color: var(--bone-dim);
+  text-transform: uppercase;
+}
+
+.manifesto__text {
+  font-size: clamp(1.7rem, 4.6vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.18;
+  max-width: 22ch;
+}
+.manifesto__text em,
+.manifesto__word em {
+  font-style: italic;
+  color: var(--gold-bright);
+}
+.manifesto__word {
+  display: inline;
+}
+
+.manifesto__aside {
+  margin-top: clamp(3rem, 8vh, 7rem);
+  margin-left: auto;
+  max-width: 30rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--bone-dim);
+  border-left: 1px solid var(--gold);
+  padding-left: 1.6rem;
+}
+
+@media (max-width: 700px) {
+  .manifesto__text {
+    max-width: none;
+  }
+}

@@ -1,0 +1,73 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.loader__panels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.loader__panel {
+  flex: 1;
+  background: var(--bg-soft);
+  border-right: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.loader__content {
+  position: relative;
+  z-index: 2;
+  width: min(86vw, 720px);
+  text-align: center;
+  padding: 0 var(--gutter);
+}
+
+.loader__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 9vw, 6rem);
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+.loader__meta {
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+.loader__line {
+  display: block;
+  overflow: hidden;
+}
+.loader__line > span {
+  display: block;
+  transform: translateY(110%);
+}
+
+.loader__bar {
+  margin: 2.4rem auto 0;
+  width: min(100%, 360px);
+  height: 1px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.loader__bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.loader__count {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
