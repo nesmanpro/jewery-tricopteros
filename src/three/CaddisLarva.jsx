@@ -1,5 +1,5 @@
 import { useMemo, useRef } from 'react'
-import { useFrame, useLoader } from '@react-three/fiber'
+import { useFrame, useLoader, useThree } from '@react-three/fiber'
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js'
 import * as THREE from 'three'
 
@@ -49,6 +49,11 @@ export default function CaddisLarva() {
   const pointsRef = useRef()
   const matRef = useRef()
   const dot = useMemo(makeDotTexture, [])
+
+  // Scale scene so it fits portrait mobile: FRAME_WIDTH is 6 scene units,
+  // leave a 15% margin so the drawing never clips on narrow viewports.
+  const { viewport } = useThree()
+  const sceneScale = Math.min(1, (viewport.width * 0.85) / FRAME_WIDTH)
 
   const larvaData = useLoader(SVGLoader, '/assets/larva2.0.svg')
   const caseData = useLoader(SVGLoader, '/assets/estuche3.0.svg')
@@ -221,7 +226,7 @@ export default function CaddisLarva() {
   })
 
   return (
-    <group ref={group}>
+    <group ref={group} scale={sceneScale}>
       <lineSegments>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[larvaPos, 3]} />

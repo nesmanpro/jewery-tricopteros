@@ -5,6 +5,67 @@ joyería orgánica: larvas de tricóptero que construyen sus estuches con el oro
 plata y las piedras preciosas que se les ofrecen. Inspirado en el trabajo real del
 artista **Hubert Duprat**.
 
+---
+
+## Vista general
+
+![Vista general de la página](docs/overview.gif)
+
+---
+
+## Componentes visuales
+
+### Loader
+Contador animado con cortinas que se retiran al iniciar.
+
+![Loader animado](docs/loader.gif)
+
+---
+
+### Hero 3D interactivo
+Estuche cónico con ~320 fragmentos distribuidos en hélice: oro y plata metálicos,
+perlas y gemas con refracción real (`MeshTransmissionMaterial`). Rota solo, "respira"
+y reacciona al puntero con parallax. Glow via *Bloom*.
+
+![Hero 3D con estuche larvario](docs/hero-3d.gif)
+
+---
+
+### Manifiesto
+Revelado de texto palabra a palabra ligado al scroll.
+
+![Revelado de texto en el Manifiesto](docs/manifesto-scroll.gif)
+
+---
+
+### El proceso — scroll horizontal anclado
+4 pasos en scroll horizontal *pinned* (vertical en móvil).
+
+![Scroll horizontal del proceso](docs/process-horizontal.gif)
+
+---
+
+### Marquee
+Banda infinita cuya velocidad y dirección reaccionan a la velocidad del scroll.
+
+![Marquee reactivo al scroll](docs/marquee.gif)
+
+---
+
+### Colección
+Grid editorial con tilt 3D al hover e imágenes reales de joyería.
+
+![Grid colección con hover 3D](docs/collection-hover.gif)
+
+---
+
+### Cursor personalizado
+Cursor magnético con grano de película.
+
+![Cursor magnético](docs/cursor.gif)
+
+---
+
 ## Stack
 
 - **React 18 + Vite** — base de la SPA.
@@ -35,18 +96,6 @@ src/
 │  └─ ...                  # Process, Marquee, Collection, Footer (+ .css)
 └─ lib/data.js             # catálogo de la tienda (imágenes Unsplash)
 ```
-
-## Detalles destacables
-
-- **Hero 3D interactivo**: estuche cónico con ~320 fragmentos distribuidos en hélice;
-  oro y plata metálicos, perlas y gemas con refracción real (`MeshTransmissionMaterial`).
-  Rota solo, respira y reacciona al puntero (parallax). Glow vía *Bloom*.
-- **Loader** con contador animado y cortinas que se retiran.
-- **Manifiesto** con revelado de texto palabra a palabra ligado al scroll.
-- **El proceso**: 4 pasos en scroll horizontal anclado (*pinned*), responsive a vertical en móvil.
-- **Marquee** infinito cuya velocidad/dirección reacciona a la velocidad del scroll.
-- **Colección**: grid editorial con tilt 3D al hover e imágenes reales de joyería.
-- **Cursor** personalizado magnético, grano de película, respeto a `prefers-reduced-motion`.
 
 ## Notas
 
