@@ -1,32 +1,28 @@
-import { Suspense, useState } from 'react'
+import { useState } from 'react'
+import { NeutralToneMapping } from 'three'
 import { Canvas } from '@react-three/fiber'
-import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei'
-import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing'
+import { PerformanceMonitor } from '@react-three/drei'
+import Studio from './Studio.jsx'
 import CaddisLarva from './CaddisLarva.jsx'
 
-export default function CaddisScene() {
-  const [dpr, setDpr] = useState(1.4)
+// resolución nativa (hasta 2×) para que los granos se vean nítidos
+const MAX_DPR = Math.min(window.devicePixelRatio || 1, 2)
+const MIN_DPR = Math.min(MAX_DPR, 1.25)
+
+export default function CaddisScene({ active = true, code = null }) {
+  const [dpr, setDpr] = useState(MAX_DPR)
 
   return (
     <Canvas
       dpr={dpr}
+      frameloop={active ? 'always' : 'never'}
       camera={{ position: [0, 0, 9], fov: 40 }}
-      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', stencil: false }}
+      gl={{ antialias: true, alpha: true, toneMapping: NeutralToneMapping, powerPreference: 'high-performance', stencil: false }}
     >
-      <color attach="background" args={['#0c0b07']} />
+      <PerformanceMonitor onDecline={() => setDpr(MIN_DPR)} onIncline={() => setDpr(MAX_DPR)} flipflops={3} />
 
-      <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.5)} flipflops={3} />
-
-      <Suspense fallback={null}>
-        <CaddisLarva />
-      </Suspense>
-
-      <EffectComposer multisampling={4} disableNormalPass>
-        <Bloom intensity={0.85} luminanceThreshold={0.62} luminanceSmoothing={0.3} mipmapBlur radius={0.7} />
-        <Vignette eskil={false} offset={0.2} darkness={0.9} />
-      </EffectComposer>
-
-      <AdaptiveDpr pixelated />
+      <Studio />
+      <CaddisLarva code={code} />
     </Canvas>
   )
 }
