@@ -15,17 +15,11 @@ artista **Hubert Duprat**.
 
 ## Componentes visuales
 
-### Loader
-Contador animado con cortinas que se retiran al iniciar.
-
-![Loader animado](docs/loader.gif)
-
----
-
 ### Hero 3D interactivo
-Estuche cónico con ~320 fragmentos distribuidos en hélice: oro y plata metálicos,
-perlas y gemas con refracción real (`MeshTransmissionMaterial`). Rota solo, "respira"
-y reacciona al puntero con parallax. Glow via *Bloom*.
+Larva de tricóptero modelada por código (cuerpo segmentado, patas articuladas) dentro
+de un estuche de miles de granos facetados de oro, piedra y turquesa. El estuche se teje
+al cargar y se abre al paso del cursor. La larva es un dibujo a línea para que destaquen
+las piedras: se ajusta con `LINE_WIDTH` y `LINE_COLOR` en `CaddisLarva.jsx`.
 
 ![Hero 3D con estuche larvario](docs/hero-3d.gif)
 
@@ -38,31 +32,25 @@ Revelado de texto palabra a palabra ligado al scroll.
 
 ---
 
-### El proceso — scroll horizontal anclado
-4 pasos en scroll horizontal *pinned* (vertical en móvil).
-
-![Scroll horizontal del proceso](docs/process-horizontal.gif)
-
----
-
-### Marquee
-Banda infinita cuya velocidad y dirección reaccionan a la velocidad del scroll.
-
-![Marquee reactivo al scroll](docs/marquee.gif)
+### El proceso — tarjetas apiladas
+La sección queda fija y los cuatro pasos suben uno encima de otro con el scroll.
 
 ---
 
 ### Colección
-Grid editorial con tilt 3D al hover e imágenes reales de joyería.
+Tienda: seis piezas. Al pulsar una se abre su ficha, y de ahí pasa al carrito y al pago.
+El carrito (`lib/cart.js`) se guarda en `sessionStorage`. El pago (`Checkout.jsx`) es una
+simulación: solo admite la tarjeta `4242 4242 4242 4242`, o `4000 0000 0000 0002` para ver
+un rechazo, y no envía ni guarda lo que se escribe.
 
 ![Grid colección con hover 3D](docs/collection-hover.gif)
 
 ---
 
-### Cursor personalizado
-Cursor magnético con grano de película.
-
-![Cursor magnético](docs/cursor.gif)
+### Teje el tuyo
+Taller: quien visita da diez puñados de material y la larva los teje en ese orden.
+El resultado es un código de diez letras (`lib/materials.js`) que se dibuja como emblema,
+se comparte con `?pieza=…` y se puede reservar. Cada joya de la tienda tiene el suyo.
 
 ---
 
@@ -70,7 +58,6 @@ Cursor magnético con grano de película.
 
 - **React 18 + Vite** — base de la SPA.
 - **Three.js + @react-three/fiber + drei** — escena 3D del estuche larvario.
-- **@react-three/postprocessing** — *Bloom*, *Vignette* y *SMAA* para el brillo del oro.
 - **GSAP + ScrollTrigger** — animaciones, revelados de texto y scroll horizontal anclado.
 - **Lenis** — scroll suave sincronizado con GSAP.
 
@@ -87,13 +74,15 @@ npm run preview  # sirve el build
 
 ```
 src/
-├─ App.jsx                 # orquesta loader + secciones + scroll suave
+├─ App.jsx                 # secciones, taller y reserva
 ├─ hooks/useSmoothScroll.js# Lenis ↔ GSAP ticker
 ├─ three/
-│  ├─ CaddisScene.jsx      # Canvas, luces, entorno, postprocesado
-│  └─ CaddisCase.jsx       # estuche procedural (oro/plata/perla/gema en hélice)
-├─ components/             # Loader, Cursor, Nav, Hero, Manifesto,
-│  └─ ...                  # Process, Marquee, Collection, Footer (+ .css)
+│  ├─ CaddisScene.jsx      # Canvas del hero (luces en Studio.jsx)
+│  ├─ CaddisLarva.jsx      # larva y cámara
+│  ├─ Grains.jsx           # granos: tejer, caer, apartarse
+│  └─ larvaGeometry.js     # anatomía y reparto de granos (procedural)
+├─ components/             # Nav, Hero, Manifesto, Workshop,
+│  └─ ...                  # Process, Collection, Footer (+ .css)
 └─ lib/data.js             # catálogo de la tienda (imágenes Unsplash)
 ```
 

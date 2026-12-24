@@ -1,21 +1,19 @@
+/* — Dos tintas: crema como papel y verde botella como tinta. moss y mist
+     son sus medios tonos (moss sobre claros, mist sobre green). El
+     amarillo es el acento: la cursiva y el botón de reservar. — */
 :root {
-  /* — Paleta orgánica de lujo — */
-  --bg: #0c0b07;
-  --bg-soft: #14130c;
-  --bg-elev: #1b1910;
-  --bone: #ece6d6;
-  --bone-dim: #b6b09c;
-  --gold: #c9a227;
-  --gold-bright: #e7c25a;
-  --moss: #8f9663;
-  --river: #6f8a8d;
-  --line: rgba(236, 230, 214, 0.14);
+  --cream: #fffef5;
+  --sand: #ebeee3;
+  --green: #1d4930;
+  --moss: #5c7c67;
+  --mist: #c4cfc2;
+  --yellow: #ffc524;
 
-  --serif: 'Fraunces', 'Times New Roman', serif;
-  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --display: 'Gasoek One', 'Arial Black', sans-serif;
+  --script: 'Molle', 'Brush Script MT', cursive;
+  --sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   --gutter: clamp(1.25rem, 4vw, 4rem);
 }
@@ -49,18 +47,18 @@ html.lenis body {
 }
 
 body {
-  background: var(--bg);
-  color: var(--bone);
+  background: var(--cream);
+  color: var(--green);
   font-family: var(--sans);
-  font-weight: 300;
+  font-weight: 500;
   line-height: 1.5;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
-  background: var(--gold);
-  color: var(--bg);
+  background: var(--green);
+  color: var(--cream);
 }
 
 a {
@@ -79,30 +77,40 @@ img {
   max-width: 100%;
 }
 
-/* — Tipografía utilitaria — */
-.eyebrow {
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
+/* — Tipografía — */
 .display {
-  font-family: var(--serif);
-  font-weight: 300;
-  line-height: 0.96;
-  letter-spacing: -0.02em;
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.script {
+  font-family: var(--script);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--yellow);
+  /* el amarillo solo no se lee sobre crema: lleva el canto en verde */
+  -webkit-text-stroke: 0.09em var(--green);
+  paint-order: stroke fill;
 }
 
-.mask {
+.emblem {
   display: block;
-  overflow: hidden;
+  overflow: visible;
 }
-.mask > span {
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* — Banda de facetas — */
+.facets {
   display: block;
-  will-change: transform;
+  width: 100%;
+  height: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 /* — Scrollbar — */
@@ -111,53 +119,42 @@ img {
   background: transparent;
 }
 
-/* — Botón base — */
+/* — Botón — */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.7em;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 500;
-  padding: 1.05em 1.9em;
-  border-radius: 100px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--bone);
-  position: relative;
-  overflow: hidden;
-  transition: color 0.5s var(--ease), border-color 0.5s var(--ease);
-  z-index: 0;
-}
-.btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--gold);
-  transform: translateY(101%);
-  transition: transform 0.55s var(--ease);
-  z-index: -1;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.95em 1.6em;
+  border: 2px solid currentColor;
+  color: inherit;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 .btn:hover {
-  color: var(--bg);
-  border-color: var(--gold);
-}
-.btn:hover::before {
-  transform: translateY(0);
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--cream);
 }
 .btn--solid {
-  background: var(--gold);
-  color: var(--bg);
-  border-color: var(--gold);
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--cream);
 }
-.btn--solid::before {
-  background: var(--gold-bright);
+.btn--solid:hover {
+  background: var(--moss);
+  border-color: var(--moss);
 }
 
-/* Reveal helper (clip + translate driven by GSAP, but graceful default) */
-[data-reveal] {
-  will-change: transform, opacity;
+.link {
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.link:hover,
+button:hover > .link {
+  text-decoration-thickness: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {

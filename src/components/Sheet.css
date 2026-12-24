@@ -1,0 +1,447 @@
+/* Ficha, carrito, pago y gracias: capas sobre la página */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: none;
+  background: var(--cream);
+  color: var(--green);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sheet::backdrop {
+  background: color-mix(in srgb, var(--green) 55%, transparent);
+}
+.sheet__close {
+  position: absolute;
+  top: 0.9rem;
+  right: calc(var(--gutter) - 0.7rem); /* el aspa, no el botón, va al margen */
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+}
+.sheet__close svg {
+  width: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  transition: rotate 0.3s var(--ease);
+}
+.sheet__close:hover:not(:disabled) svg {
+  rotate: 90deg;
+}
+.sheet ul {
+  list-style: none;
+}
+.sheet button:disabled {
+  cursor: default;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.total span,
+.line__price,
+.detail__price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* — Ficha: la foto de la tarjeta crece hasta aquí — */
+.detail[open] {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+.detail__photo {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100dvh;
+  object-fit: cover;
+  view-transition-name: pieza;
+}
+.detail__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 5rem var(--gutter) 2.5rem;
+}
+.detail__name {
+  margin-top: auto;
+  font-size: clamp(3rem, 6.4vw, 7rem);
+}
+.detail__type {
+  margin-top: 0.9rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+.detail__about {
+  max-width: 28rem;
+  margin-top: 0.6rem;
+  font-size: 1.12rem;
+}
+.detail__emblem {
+  width: min(100%, 25rem);
+  margin-top: 1.8rem;
+}
+.detail__emblem path {
+  transition: opacity 0.2s;
+}
+.detail__recipe {
+  width: min(100%, 25rem);
+  margin-top: 1rem;
+}
+.detail__recipe li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.3rem 0;
+  font-weight: 700;
+}
+.detail__recipe i {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid var(--green);
+}
+.detail__recipe span {
+  margin-left: auto;
+  font-weight: 500;
+}
+.detail__weave {
+  margin-top: 0.7rem;
+}
+.detail__buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 2rem;
+}
+.detail__price {
+  font-size: 1.8rem;
+}
+
+/* — Carrito — */
+.cart {
+  left: auto;
+  width: min(100%, 32rem);
+  padding: 4.5rem 2rem 2rem;
+  view-transition-name: carrito;
+}
+.cart .sheet__close {
+  right: 1.3rem;
+}
+.cart[open] {
+  display: flex;
+  flex-direction: column;
+}
+.cart__title {
+  font-size: 3.6rem;
+}
+.cart__empty {
+  margin-top: 1.5rem;
+  font-size: 1.12rem;
+}
+.cart__empty .btn {
+  margin-top: 1.5rem;
+}
+.cart__lines {
+  margin: 1.8rem 0;
+}
+.line {
+  display: grid;
+  grid-template-columns: 6rem 1fr auto;
+  gap: 1rem;
+}
+.line + .line {
+  margin-top: 1.4rem;
+}
+.line__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.line__name {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.line__name small {
+  font: 700 1rem var(--sans);
+}
+.line__end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.line__qty {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  border: 2px solid var(--green);
+  font-weight: 700;
+}
+.line__qty button {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.line__qty button:disabled {
+  opacity: 0.35;
+}
+.line__qty button:not(:disabled):hover {
+  background: var(--green);
+  color: var(--cream);
+}
+.line__qty span {
+  min-width: 1.6rem;
+  text-align: center;
+}
+.cart__foot {
+  margin-top: auto;
+}
+.cart__foot .btn {
+  width: 100%;
+  margin-top: 1.2rem;
+  justify-content: center;
+}
+
+/* — Pago — */
+.pay[open] {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+}
+.pay__form {
+  width: 100%;
+  max-width: 46rem;
+  padding: 4rem var(--gutter) 3rem;
+}
+.pay__title {
+  font-size: clamp(3.4rem, 7vw, 7rem);
+}
+.pay fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  min-width: 0;
+  margin-top: 1.8rem;
+  border: none;
+}
+.pay legend {
+  margin-bottom: 0.8rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.field {
+  min-width: 0;
+  font-weight: 700;
+}
+.field--wide,
+.pay__demo {
+  grid-column: 1 / -1;
+}
+.field input {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.75em 0.9em;
+  border: 2px solid var(--green);
+  border-radius: 0;
+  background: var(--cream);
+  color: var(--green);
+  font: 500 1.05rem var(--sans);
+}
+.field input:focus {
+  outline: 3px solid var(--yellow);
+  outline-offset: 0;
+}
+.pay__demo {
+  padding: 0.8rem 1rem;
+  background: var(--yellow);
+}
+.pay__error {
+  min-height: 1.5em;
+  margin-top: 1rem;
+  font-weight: 700;
+  color: #8e1023;
+}
+.pay__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.6rem;
+  margin-top: 0.6rem;
+}
+.pay__summary {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100dvh;
+  padding: 4rem var(--gutter);
+  background: var(--green);
+  color: var(--cream);
+  overflow-y: auto;
+}
+.pay .sheet__close {
+  color: var(--cream);
+}
+.pay__summary li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+  margin-bottom: 1.8rem;
+}
+.pay__summary .emblem {
+  grid-column: 1 / -1;
+  width: min(100%, 17rem);
+}
+.pay__summary .total {
+  margin-top: 0.6rem;
+}
+
+/* — Gracias — */
+.done {
+  padding: 5rem var(--gutter) 3rem;
+  background: var(--green);
+  color: var(--cream);
+  text-align: center;
+}
+.done[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+}
+.done__title {
+  font-size: clamp(4rem, 17vw, 17rem);
+  font-weight: 400;
+}
+.done__title .script {
+  display: block;
+  margin-top: -0.35em;
+  font-size: 0.42em;
+  line-height: 1.2;
+  rotate: -4deg;
+}
+.done__pieces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2.5rem;
+  margin: 1.5rem 0;
+  font-weight: 700;
+}
+.done__pieces .emblem {
+  width: 12rem;
+}
+.done__lead {
+  max-width: 36rem;
+  margin-bottom: 0.6rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.done .btn {
+  margin-top: 1.8rem;
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--green);
+}
+.done .btn:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+}
+.emblem--weave path {
+  animation: weave 0.45s calc(0.3s + var(--i) * 0.08s) var(--ease) backwards;
+}
+@keyframes weave {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+
+@media (max-width: 820px) {
+  .detail[open],
+  .pay[open] {
+    display: block;
+  }
+  .detail__photo {
+    position: static;
+    height: 52dvh;
+  }
+  .detail .sheet__close {
+    right: var(--gutter);
+    background: var(--cream);
+  }
+  .detail__text {
+    padding-top: 1.8rem;
+    padding-bottom: 0;
+  }
+  .detail__buy {
+    position: sticky;
+    bottom: 0;
+    margin-top: 1rem;
+    padding: 1rem 0;
+    background: var(--cream);
+  }
+  .cart {
+    padding-inline: var(--gutter);
+  }
+  .cart .sheet__close {
+    right: calc(var(--gutter) - 0.7rem);
+  }
+  .pay .sheet__close {
+    color: inherit;
+  }
+  .pay__summary {
+    position: static;
+    height: auto;
+    padding-block: 2.5rem;
+  }
+}
+
+/* — Paso de una capa a otra — */
+::view-transition-group(pieza) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(pieza),
+::view-transition-new(pieza) {
+  height: 100%;
+  object-fit: cover;
+}
+::view-transition-new(carrito):only-child {
+  animation: slide 0.4s var(--ease);
+}
+::view-transition-old(carrito):only-child {
+  animation: slide 0.25s ease-in reverse forwards;
+}
+@keyframes slide {
+  from {
+    transform: translateX(100%);
+  }
+}
